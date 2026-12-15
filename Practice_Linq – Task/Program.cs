@@ -93,19 +93,30 @@ namespace Practice_Linq___Task
 
 
         // Запит 3
+
         static void Query3(List<FootballGame> games)
         {
-            //Query 3: Вивести всі домашні матчі збірної Франції за 2021 рік, де вона зіграла у нічию.
+            //Query 3: Вивести всі домашні матчі збірної Франції
+            //за 2021 рік, де вона зіграла у нічию.
 
-            var selectedGames = games; // допиши запит
-
+            var selectedGames = games
+                .Where(g => g.Home_team == "France"
+                    && g.Country == "France"
+                    && g.Date.Year == 2021
+                    && g.Home_score == g.Away_score)
+                .ToList();
 
             // Результат
             Console.WriteLine("\n======================== QUERY 3 ========================");
 
-            //foreach
-
+            foreach (var g in selectedGames)
+            {
+                Console.WriteLine(
+                    $"{g.Date:dd.MM.yyyy} {g.Home_team} - {g.Away_team}, " +
+                    $"Score: {g.Home_score} - {g.Away_score}, Country: {g.Country}");
+            }
         }
+
 
         // Запит 4
         static void Query4(List<FootballGame> games)
