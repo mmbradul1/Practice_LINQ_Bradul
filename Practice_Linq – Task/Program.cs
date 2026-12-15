@@ -264,20 +264,36 @@ namespace Practice_Linq___Task
 
 
         // Запит 9
+
         static void Query9(List<FootballGame> games)
         {
-            //Query 9: Перетворити всі матчі UEFA Nations League у 2023 році на матчі з наступними властивостями:
-            // MatchYear - рік матчу, Game - назви обох команд через дефіс (першою - Home_team), Result - результат для першої команди (Win, Loss, Draw)
+            //Query 9: Перетворити всі матчі UEFA Nations League
+            //у 2023 році на матчі з властивостями
+            //MatchYear, Game, Result.
 
-            var selectedGames = games; // допиши запит
-
+            var selectedGames = games
+                .Where(g => g.Tournament == "UEFA Nations League"
+                    && g.Date.Year == 2023)
+                .Select(g => new
+                {
+                    MatchYear = g.Date.Year,
+                    Game = $"{g.Home_team}-{g.Away_team}",
+                    Result = g.Home_score > g.Away_score ? "Win"
+                        : g.Home_score < g.Away_score ? "Loss"
+                        : "Draw"
+                })
+                .ToList();
 
             // Результат
             Console.WriteLine("\n======================== QUERY 9 ========================");
 
-            //foreach
-
+            foreach (var g in selectedGames)
+            {
+                Console.WriteLine(
+                    $"{g.MatchYear} {g.Game}, Result for team1: {g.Result}");
+            }
         }
+
 
         // Запит 10
         static void Query10(List<FootballGame> games)
