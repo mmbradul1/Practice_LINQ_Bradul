@@ -178,20 +178,29 @@ namespace Practice_Linq___Task
 
 
         // Запит 6
+
         static void Query6(List<FootballGame> games)
         {
-            //Query 6: Вивести всі матчі останнього чемпіоната світу з футболу (FIFA World Cup), починаючи з чвертьфіналів (тобто останні 8 матчів).
-            //Матчі мають відображатися від фіналу до чвертьфіналів (тобто у зворотній послідовності).
+            //Query 6: Вивести останні 8 матчів
+            //чемпіонату світу у зворотній послідовності.
 
-            var selectedGames = games; // допиши запит
-
+            var selectedGames = games
+                .Where(g => g.Tournament == "FIFA World Cup")
+                .TakeLast(8)
+                .Reverse()
+                .ToList();
 
             // Результат
             Console.WriteLine("\n======================== QUERY 6 ========================");
 
-            //foreach
-
+            foreach (var g in selectedGames)
+            {
+                Console.WriteLine(
+                    $"{g.Date:dd.MM.yyyy} {g.Home_team} - {g.Away_team}, " +
+                    $"Score: {g.Home_score} - {g.Away_score}, Country: {g.Country}");
+            }
         }
+
 
         // Запит 7
         static void Query7(List<FootballGame> games)
