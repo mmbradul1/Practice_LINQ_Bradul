@@ -409,20 +409,32 @@ namespace Practice_Linq___Task
 
 
         // Запит 14
+
         static void Query14(List<FootballGame> games)
         {
-            //Query 14: Вивести ТОП-5 турнірів за середньою результативністю (результативність - сума забитих м'ячів).
-            //Вихідні турніри повині мати властивості: Tournament - назва турніру, AvgGoals - середня результативність.   
+            //Query 14: Вивести ТОП-5 турнірів
+            //за середньою результативністю.
 
-            var selectedGames = games; // допиши запит
-
+            var selectedGames = games
+                .GroupBy(g => g.Tournament)
+                .Select(group => new
+                {
+                    Tournament = group.Key,
+                    AvgGoals = group.Average(g => g.Home_score + g.Away_score)
+                })
+                .OrderByDescending(g => g.AvgGoals)
+                .Take(5)
+                .ToList();
 
             // Результат
             Console.WriteLine("\n======================== QUERY 14 ========================");
 
-            //foreach
-
+            foreach (var g in selectedGames)
+            {
+                Console.WriteLine($"{g.Tournament} - {g.AvgGoals:F2}");
+            }
         }
+
 
 
         // Запит 15 (**)
