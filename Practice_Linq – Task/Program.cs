@@ -6,7 +6,8 @@ namespace Practice_Linq___Task
     {
         static void Main(string[] args)
         {
-            string path = @"../data/results_2010.json";
+            string path = Path.Combine(
+                AppContext.BaseDirectory, "data", "results_2010.json");
 
             List<FootballGame> games = ReadFromFileJson(path);
 
