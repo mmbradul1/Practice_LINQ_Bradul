@@ -438,20 +438,33 @@ namespace Practice_Linq___Task
 
 
         // Запит 15 (**)
+
         static void Query15(List<FootballGame> games)
         {
-            //Query 15: Вивести команди відсортовані за алфавітом, які за вечь час зіграли всього 1 гру.
-            //Вихідні команди повині мати властивості: Team - назва команди, Count - кількість ігор.  
+            //Query 15: Вивести команди відсортовані
+            //за алфавітом, які за весь час зіграли всього 1 гру.
 
-            var selectedGames = games; // допиши запит
-
+            var selectedGames = games
+                .SelectMany(g => new[] { g.Home_team, g.Away_team })
+                .GroupBy(team => team)
+                .Select(group => new
+                {
+                    Team = group.Key,
+                    Count = group.Count()
+                })
+                .Where(g => g.Count == 1)
+                .OrderBy(g => g.Team)
+                .ToList();
 
             // Результат
             Console.WriteLine("\n======================== QUERY 15 ========================");
 
-            //foreach
-
+            foreach (var g in selectedGames)
+            {
+                Console.WriteLine($"{g.Team} - {g.Count}");
+            }
         }
+
 
     }
 }
