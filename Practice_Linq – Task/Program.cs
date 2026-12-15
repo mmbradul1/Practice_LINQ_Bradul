@@ -203,18 +203,32 @@ namespace Practice_Linq___Task
 
 
         // Запит 7
+
         static void Query7(List<FootballGame> games)
         {
-            //Query 7: Вивести перший матч у 2023 році, в якому збірна України виграла.
+            //Query 7: Вивести перший матч у 2023 році,
+            //в якому збірна України виграла.
 
-            FootballGame? g = null; // допиши запит
-
+            FootballGame? g = games
+                .Where(g => g.Date.Year == 2023
+                    && ((g.Home_team == "Ukraine"
+                        && g.Home_score > g.Away_score)
+                    || (g.Away_team == "Ukraine"
+                        && g.Away_score > g.Home_score)))
+                .OrderBy(g => g.Date)
+                .FirstOrDefault();
 
             // Результат
             Console.WriteLine("\n======================== QUERY 7 ========================");
 
-
+            if (g != null)
+            {
+                Console.WriteLine(
+                    $"{g.Date:dd.MM.yyyy} {g.Home_team} - {g.Away_team}, " +
+                    $"Score: {g.Home_score} - {g.Away_score}, Country: {g.Country}");
+            }
         }
+
 
         // Запит 8
         static void Query8(List<FootballGame> games)
